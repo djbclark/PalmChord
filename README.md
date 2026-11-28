@@ -57,7 +57,7 @@ The workflow is [`.github/workflows/pcb.yml`](.github/workflows/pcb.yml).
 
 ## Order a board
 
-Read the ordering checklist in [document 02](docs/02-electrical-design-and-bom.md) (section 7.4) and [`hardware/pcb/fab/README.md`](hardware/pcb/fab/README.md). Order only from the files of a CI run that passed with 0 design-rule violations. If `gen_pcb.py` has changed since the files in `hardware/pcb/fab/` were built, use the artifact of a passing run of the new commit: a run on a push to this repository, never the artifact of a pull request from a fork. Print and try a dummy case before you order boards (document 01, section 4.6).
+Read the ordering checklist in [document 02](docs/02-electrical-design-and-bom.md) (section 7.4) and [`hardware/pcb/fab/README.md`](hardware/pcb/fab/README.md). Order only from the files of a CI run that passed with 0 design-rule violations. If `gen_pcb.py` has changed since the files in `hardware/pcb/fab/` were built, use the artifact of a passing run of the new commit: a run on a branch of this repository, never the artifact of a pull request from a fork. Print and try a dummy case before you order boards (document 01, section 4.6).
 
 ## Contributing and feedback
 
