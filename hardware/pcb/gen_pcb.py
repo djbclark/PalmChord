@@ -75,8 +75,13 @@ def write_custom_footprints(pretty):
         y = -13.97 + 2.54 * (n - 1)
         pads.append(f'  (pad "{n}" thru_hole circle (at -7.62 {y:.2f}) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask"))')
         pads.append(f'  (pad "{25 - n}" thru_hole circle (at 7.62 {y:.2f}) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask"))')
-    box = [(-8.89, -16.51, 8.89, -16.51), (8.89, -16.51, 8.89, 16.51), (8.89, 16.51, -8.89, 16.51), (-8.89, 16.51, -8.89, -16.51),
-           (-4.5, -16.51, -4.5, -18.0), (-4.5, -18.0, 4.5, -18.0), (4.5, -18.0, 4.5, -16.51)]
+    # Fab outline of the real module: 33.02 x 17.78 mm with 13 rows of holes.
+    # The row nearest the USB-C connector is the B-/B+ battery pad pair, which
+    # this board does not use; pads 1..24 are the other 12 rows. So the module
+    # reaches 3.81 mm past pin 1 at the USB end (1.27 mm at the other end) and
+    # the connector shell another 1.08 mm: it overhangs the board's right edge.
+    box = [(-8.89, -17.78, 8.89, -17.78), (8.89, -17.78, 8.89, 15.24), (8.89, 15.24, -8.89, 15.24), (-8.89, 15.24, -8.89, -17.78),
+           (-4.47, -17.78, -4.47, -18.86), (-4.47, -18.86, 4.47, -18.86), (4.47, -18.86, 4.47, -17.78)]
     lines = [f'  (fp_line (start {a} {b}) (end {c} {d}) (stroke (width 0.12) (type solid)) (layer "F.Fab"))' for a, b, c, d in box]
     with open(os.path.join(pretty, "NiceNano_v2.kicad_mod"), "w") as f:
         f.write('(footprint "NiceNano_v2" (version 20240108) (generator "palmchord") (layer "F.Cu")\n  (attr through_hole)\n'
@@ -238,9 +243,15 @@ def build_board(out):
     track([bn, (bn[0], 36.9)], "GND", F, 0.4); via(bn[0], 36.9, "GND")
     bv = (73.6, s_com[1])
     ry = SLIDE[1] + 5.0
-    track([(bp[0], 36.9), (bp[0], 38.6), (78.0, 38.6), (79.0, 37.6), (79.0, ry + 1.5), (bv[0], ry + 1.5), bv], "BAT_P", B, 0.4)
+    # Battery + runs on the back face: up beside the jack, then across under the
+    # battery bay to the switch. The switched line (RAW) drops to the back face
+    # before it passes the controller. The controller's USB-C shell is grounded
+    # and, in the low mount, rests on this board, so the top copper under it
+    # carries ground only, never a battery net.
+    track([(bp[0], 36.9), (bp[0], 10.0), (bv[0], 10.0), bv], "BAT_P", B, 0.4)
     via(bv[0], bv[1], "BAT_P"); track([bv, s_com], "BAT_P", F, 0.4)
-    track([s_on, (74.6, s_on[1]), (74.6, ry), (79.0, ry), (79.0, raw[1]), raw], "RAW", F, 0.4)
+    track([s_on, (74.6, s_on[1]), (74.6, ry), (79.0, ry)], "RAW", F, 0.4); via(79.0, ry, "RAW")
+    track([(79.0, ry), (79.0, raw[1]), raw], "RAW", B, 0.4)
 
     r = place("Button_Switch_SMD", "SW_SPST_B3U-1000P", "SW_RST", "B3U-1000P", RESET[0], RESET[1])
     (r_gnd,) = setnet(r, 1, "GND")
