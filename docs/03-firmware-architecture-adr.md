@@ -76,6 +76,8 @@ A sends two reports (press, release) per character. B sends one per key transiti
 
 **Compatibility with every specific smart-glasses model is UNVERIFIED.** The prior-art survey found no vendor statement that any current glasses (Even Realities G1/G2, Meta Ray-Ban Display, Rokid, RayNeo, INMO, Xreal, Viture, Vuzix Z100, Brilliant Labs, Mentra, Android XR, Halliday) accept an external BLE keyboard. The working assumption is that the glasses are a display tied to a phone, and PalmChord pairs with the phone. Every model needs a hands-on pairing test.
 
+Decided 2026-11-28 (owner): the first host target is an Android phone that drives Brilliant Labs Halo glasses. PalmChord pairs with the phone. The owner's understanding is that Halo works only as an input/output device for the phone: **UNVERIFIED** (nobody checked it). The design stays correct for any Bluetooth keyboard host.
+
 Android documentation states that when a hardware keyboard is attached, the on-screen keyboard does not appear. Dictation buttons and on-screen helpers vanish while PalmChord is connected, in both options.
 
 **B** works only where the companion app runs: Android. And an app alone is not enough. **Android apps cannot read the HID reports of a bonded keyboard**: the Android Bluetooth stack (AOSP `GattService`) marks HID characteristics as restricted, readable only with the system permission `BLUETOOTH_PRIVILEGED`. The ZMK raw-HID module ([zzeneg/zmk-raw-hid](https://github.com/zzeneg/zmk-raw-hid), usage page 0xFF60) lives inside the HID service, so it is closed to Android apps too. A true Option B needs:
@@ -111,7 +113,7 @@ These facts hold for the hardware whatever the firmware does.
 - **Bootloader protection.** Application UF2 files use family ID 0xADA52840; a bootloader self-update uses 0xd663823c. Do not update the bootloader without a reason: a bad bootloader flash is the one USB-side mistake that needs SWD to fix. Dual-bank and signed updates are off by default.
 - **ZMK Studio** (a live keymap editor over USB, or over BLE with the Linux web app and native apps) edits **layers and behaviours only. Combos are "planned", not implemented.** Every PalmChord chord is a combo, so Studio cannot change the chord map; chord maps change only by reflashing. Studio also needs `CONFIG_ZMK_STUDIO=y`, the `studio-rpc-usb-uart` snippet, a physical layout, no `zmk,matrix-transform`, a `&studio_unlock` binding and more RAM; after it has been used, `.keymap` edits are ignored until "Restore Stock Settings"; deep sleep clears unsaved Studio changes. Recommendation for v1: leave Studio off.
 - **Bluetooth over-the-air (OTA) update** is not native in ZMK. Issue [#3226](https://github.com/zmkfirmware/zmk/issues/3226) (open; dated 2026-03-09 in the research) describes entering the bootloader's OTA mode (GPREGRET 0xA8) through a custom `zmk,behavior-reset` with `type = <0xa8>`. It needs an Adafruit-format zip, and the Nordic DFU app's packet-receipt setting (PRN) must be 8 or less, or the bootloader runs out of memory and can brick. **Avoid OTA**: it is the only common brick path on this hardware.
-- **Last resort: SWD.** SWD and SWC pads, with GND and 3.3 V, are on the **back of the nice!nano module**. Recovery needs an SWD probe (J-Link or equivalent) to rewrite the bootloader. Read-out protection (APPROTECT) stays off unless the chip's UICR is written, so SWD stays open. A socketed module can be pulled to reach the pads; on the slim, directly soldered build they face the carrier (follow-up 10.9).
+- **Last resort: SWD.** SWD and SWC pads, with GND and 3.3 V, are on the **back of the nice!nano module**. Recovery needs an SWD probe (J-Link or equivalent) to rewrite the bootloader. Read-out protection (APPROTECT) stays off unless the chip's UICR is written, so SWD stays open. A socketed module can be pulled to reach the pads; on the slim, directly soldered build they face the carrier (follow-up 10.9). Decided 2026-11-28 (owner): v1 stays unchanged, so on the slim build, recovery of a damaged bootloader means desoldering the controller. New v2 requirement: bring the SWD and SWC signals out to test pads on the carrier. This needs two wires soldered from the pads on the controller's back.
 
 B shares all of this and adds a second thing to update and break: the Android app.
 
@@ -255,22 +257,23 @@ What this means for PalmChord:
 
 | # | Layer | Single keys | Combos | Leave by |
 |---|---|---|---|---|
-| 0 | BASE | single-key letters | generated chord map, `layers = <BASE>` | system chords |
-| 1 | RAW | seven distinct key codes, press and release | exit chord only | exit chord |
-| 2 | LOCK | `&none` on all keys | unlock chord only | unlock chord |
+| 0 | LOCK | `&none` on all keys | unlock chord only | unlock chord |
+| 1 | BASE | single-key letters | generated chord map, `layers = <BASE>` | system chords |
+| 2 | RAW | seven distinct key codes, press and release | exit chord only | exit chord |
 
 ```dts
 /* palmchord.keymap (excerpt) -- UNTESTED SKETCH; chord choices are placeholders */
-#define BASE 0
-#define RAW  1
-#define LOCK 2
+#define LOCK 0   /* layer 0: the keyboard starts locked (decided 2026-11-28) */
+#define BASE 1
+#define RAW  2
 
 / {
     keymap {
         compatible = "zmk,keymap";
+        /* the layer order below sets the numbers above: LOCK first */
+        lock_layer { bindings = <&none &none &none &none &none &none &none>; };
         base_layer { bindings = < /* I M R P N C F single-key letters */ >; };
         raw_layer  { bindings = < /* seven distinct key codes */ >; };
-        lock_layer { bindings = <&none &none &none &none &none &none &none>; };
     };
 
     combos {
@@ -283,10 +286,10 @@ What this means for PalmChord:
 };
 ```
 
-- **RAW has no chord logic except its exit chord.** Keys in that combo are still held back by the window on RAW. Use as few keys as possible (two thumb keys in the sketch) so the other five pass straight through, and make the app tolerate the delay on those two.
+- **RAW has no chord logic except its exit chord.** Keys in that combo are still held back by the window on RAW. Use as few keys as possible (two thumb keys in the sketch) so the other five pass straight through, and make the app tolerate the delay on those two. **The exit chord is open on purpose** (owner, 2026-11-28): it is decided with the first firmware build, when the timing can be felt. The earlier default, two thumb keys together, stays as the candidate.
 - **The seven RAW key codes are open.** They must be distinct, must not type text into an ordinary app, and must reach Android as separate key events. Candidates such as F13-F19 are untested on Android: **UNVERIFIED**.
 - **LOCK** makes the device inert in a pocket and is meant to engage automatically after idle. **No ZMK mechanism for "change layer after idle" was identified in the research: UNVERIFIED.**
-- **Layer state lives in RAM.** Deep sleep clears RAM, so after a wake the device should restart on layer 0 (BASE), not LOCK (an inference, untested). Making LOCK layer 0 would make every start locked: more stealth, a little less speed. That is the owner's choice (follow-up 10.6).
+- **Layer state lives in RAM.** Deep sleep clears RAM, so after a wake the device restarts on layer 0 (an inference, untested). Decided 2026-11-28 (owner): the keyboard starts locked, because stealth comes first. LOCK is layer 0, so every start and every wake is locked: more stealth, a little less speed, because each wake needs the unlock chord (follow-up 10.6).
 
 ### 8.7 Sleep and power settings
 
@@ -333,15 +336,15 @@ None is a 7-key, one-handed, SpiffChorder-layout ZMK build; PalmChord would be t
 
 ## 10. Follow-up work
 
-1. Build a first ZMK config: nice!nano v2 shield, the kscan overlay (8.2), three layers, sleep settings. Use the standard ZMK build process for the current release (not covered by the research; see zmk.dev). Flash by UF2 and confirm all seven keys.
+1. Build a first ZMK config: nice!nano v2 shield, the kscan overlay (8.2), three layers, sleep settings. Use the standard ZMK build process for the current release (not covered by the research; see zmk.dev). Flash by UF2 and confirm all seven keys. The first pairing test: pair with an Android phone that drives Brilliant Labs Halo (decided 2026-11-28; 5.3). Choose the RAW exit chord with this build, when the timing can be felt (open on purpose; 8.6).
 2. Write `firmware/chords.yaml` and `firmware/gen_combos.py` (8.4), starting from the FeatherChorder table adapted to the 95 comfortable chords.
 3. Tune `timeout-ms` and debounce on the real switches and case; record the values and why.
 4. Choose the seven RAW key codes and test them on Android, macOS, Windows, Linux and any glasses that host a keyboard.
 5. Find or build an idle-to-lock mechanism, or decide that deep sleep plus a lock chord is enough.
-6. Owner decision: wake into LOCK (LOCK as layer 0) or into BASE.
+6. Wake into LOCK or BASE. Decided 2026-11-28 (owner): the keyboard starts locked; LOCK is layer 0 (8.6).
 7. Measure power on a genuine board in the real build: standby, deep sleep, typing; DC-DC on and off; shorter sleep timeouts.
 8. Reconnect test: sleep, wake, out of range, 100 cycles per target phone and glasses; note whether the waking press is typed.
-9. SWD on the slim build: accept "desolder to unbrick", or add wires or test points. The research suggested carrier test points; the current carrier uses only the 2 x 12 header pins, and the SWD pads are on the module's back.
+9. SWD on the slim build. Decided 2026-11-28 (owner): v1 is unchanged, so "desolder to unbrick" applies. New v2 requirement: bring the two SWD signals out to test pads on the carrier, with two wires soldered from the pads on the controller's back (5.5). The current carrier uses only the 2 x 12 header pins, and the SWD pads are on the module's back.
 10. Only if experiments need it: a custom GATT service for timestamped key state (new ADR), and an Android IME or accessibility-service tutor reading RAW.
 11. Just before building, re-check Studio's combo support, OTA status in #3226, board names and Kconfig defaults.
 

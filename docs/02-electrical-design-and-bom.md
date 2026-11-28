@@ -249,7 +249,7 @@ Both battery nets run on the back copper. Only short stubs at the J_BAT and SW_P
 
 ### 4.7 Left-hand build footprints
 
-The board is laid out for the right hand (thumb face up, finger edge at the top, index at the left). For a left hand, the same board is flipped about its short axis. The controller stays on the top face; only the three thumb switches move, to the bottom face. Each thumb footprint is duplicated on the bottom face at the same place (SW_NL, SW_CL, SW_FL), wired to the same nets, marked DNP and left out of the BOM and placement file. The bottom silkscreen reads "left hand: this face = thumb". The generated fab files are for the right-hand build; a left-hand order needs changed BOM and placement files (see Open questions).
+The board is laid out for the right hand (thumb face up, finger edge at the top, index at the left). For a left hand, the same board is flipped about its short axis. The controller stays on the top face; only the three thumb switches move, to the bottom face. Each thumb footprint is duplicated on the bottom face at the same place (SW_NL, SW_CL, SW_FL), wired to the same nets, marked DNP and left out of the BOM and placement file. The bottom silkscreen reads "left hand: this face = thumb". The generated fab files are for the right-hand build. Decided 2026-11-28 (owner): both hands, right hand first. The fab package is ordered as it is (right hand). The minimum order is five boards, so a spare board becomes a left-hand build later, with the three thumb switches hand-soldered on the back face. No left-hand BOM or placement variant is generated for v1. The fab places the thumb switches on the front face of every board. On the spare board they share nets with the back-face footprints, so a press on either face would register. Desolder the three front-face switches and reuse them on the back face. This keeps the stack thin and stops the case from pressing them. This step is derived from the layout and has not been tried.
 
 ### 4.8 Other parts and positions
 
@@ -315,11 +315,11 @@ Per board unless noted. "Owned?" refers to parts the owner already has. Unit cos
 | - | Controller sockets (optional) | EZ-Solder Machine Sockets and Headers | 1 set | Yes | $9.00 | Typeractive |
 | - | Carrier PCB | 80 x 40 mm, 2 layers, 1.6 mm (from `palmchord-gerbers.zip`) | 1 | No | about $2-5 for 5 boards (**UNVERIFIED**) | JLCPCB |
 | H1-H4 | Case fixing | M2 screws and heat-set inserts | 4 | No | about $8 total (**UNVERIFIED**, rough allowance) | Amazon or DigiKey |
-| SW_NL, SW_CL, SW_FL | Left-hand thumb footprints | B3FS-1000P footprint on the bottom face | 0 (DNP) | - | - | only for a left-hand build |
+| SW_NL, SW_CL, SW_FL | Left-hand thumb footprints | B3FS-1000P footprint on the bottom face | 0 (DNP) | - | - | later left-hand build on a spare board, hand-soldered; no v1 BOM variant (4.7) |
 
 Stock snapshots (late November 2026, will drift): B3FS-1000P about 67,000; B3U-1000P about 40,000; PCM12SMTR 1,811 on LCSC on 2026-11-28 ([C221841](https://www.lcsc.com/product-detail/C221841.html); low, so check it when you order); JST C295747 about 48,000-96,000; D2FC-F-7N(20M) about 5,200-5,400.
 
-Alternatives, not on this BOM: a D2F-form silent mouse switch, if a 3-pin 5.08 mm one can be bought (**UNVERIFIED**; none found); the 60M-cycle D2FC-F-7N (C19843888, $1.8963 at qty 10, low stock); Panasonic EVQ-Q2B02W (0.5 N, 2M operations, C5638644) as a lighter thumb switch (a different footprint, so not drop-in), and the v2 fallback for the finger keys. There is no approved substitute for the power switch. If the PCM12SMTR is out of stock, wait for stock, or leave it off the assembly order and hand-fit a slide switch rated 0.3 A or more whose datasheet matches the `SW_SPDT_PCM12` pads. Do not use a 50 mA look-alike such as the Shou Han MSK12C02 (C431540, 12 V DC 50 mA): the about 100 mA charge current passes through this switch. The five boards of a minimum order let you try several finger switches.
+Alternatives, not on this BOM: a D2F-form silent mouse switch, if a 3-pin 5.08 mm one can be bought (**UNVERIFIED**; none found); the 60M-cycle D2FC-F-7N (C19843888, $1.8963 at qty 10, low stock); Panasonic EVQ-Q2B02W (0.5 N, 2M operations, C5638644) as a lighter thumb switch (a different footprint, so not drop-in), and the v2 fallback for the finger keys. There is no approved substitute for the power switch. If the PCM12SMTR is out of stock, wait for stock, or leave it off the assembly order and hand-fit a slide switch rated 0.3 A or more whose datasheet matches the `SW_SPDT_PCM12` pads. Do not use a 50 mA look-alike such as the Shou Han MSK12C02 (C431540, 12 V DC 50 mA): the about 100 mA charge current passes through this switch. The five boards of a minimum order let you try several finger switches. Decided 2026-11-28 (owner): no finger switch is bought until one more search for a silent D2F-form switch is done (section 8, item 2).
 
 ## 7. Sourcing strategy
 
@@ -336,7 +336,7 @@ Alternatives, not on this BOM: a D2F-form silent mouse switch, if a 3-pin 5.08 m
 | US duty | DDP required for individuals ([tariff FAQ](https://jlcpcb.com/help/article/us-tariff-policy-faq), Oct 29, 2026) | Tariff page not retrieved (**UNVERIFIED**) |
 | Estimate, 5 boards | about $45-55 before shipping (7.2) | about $45-70 by a third-party guide with no stated method (**UNVERIFIED**); a promo page advertises $29 for 1-20 pieces (terms unknown, **UNVERIFIED**) |
 
-**Choice: JLCPCB Economic PCBA.** It has a public price, the parts are all in its library, and it ships one parcel with one duty event. Request a PCBWay quote only for comparison; expect no saving.
+**Choice: JLCPCB Economic PCBA.** It has a public price, the parts are all in its library, and it ships one parcel with one duty event. Decided 2026-11-28 (owner): JLCPCB is the fab for the order. Before ordering, the owner gets one PCBWay quote for comparison (7.4, step 12); expect no saving.
 
 **The extended-part fees.** None of the six fab-assembled parts is a JLCPCB basic part. There are four unique types (B3FS-1000P, B3U-1000P, PCM12SMTR, JST S2B-PH-SM4-TB), so the fee is 4 x $3.07 = $12.28 per order. This is the main reason the design uses so few unique parts.
 
@@ -390,8 +390,8 @@ The fab package is in [`hardware/pcb/fab/`](../hardware/pcb/fab/): `palmchord-ge
 8. Check the placement preview: each part on its pads, J_BAT's plug opening facing up towards the battery bay, SW_PWR's lever over the right edge. Fix rotations in the CPL if needed and re-upload. Add "confirm parts placement" ($0.45).
 9. Ask the questions in 7.3 by chat and wait for the answers.
 10. Choose DDP shipping, check the Shipping Estimate and the total against 7.2, then pay.
-11. Separately order the finger switches from LCSC (D2FC-F-7N(20M), C5157566, 4 per board) and the M2 hardware.
-12. For a PCBWay quote: upload the same Gerber zip, `bom-full.csv` as the BOM and `palmchord-pos.csv` (KiCad's position file) as the centroid file. No other PCBWay-specific format is generated.
+11. Separately order the finger switches from LCSC (D2FC-F-7N(20M), C5157566, 4 per board) and the M2 hardware. Not the switches yet: no finger switch is bought until the silent-switch search is done (decided 2026-11-28; section 8, item 2).
+12. Before step 4 (decided 2026-11-28), get one PCBWay quote for comparison: upload the same Gerber zip, `bom-full.csv` as the BOM and `palmchord-pos.csv` (KiCad's position file) as the centroid file. No other PCBWay-specific format is generated.
 
 ### 7.5 After the boards arrive (beginner order of work)
 
@@ -402,12 +402,14 @@ The fab package is in [`hardware/pcb/fab/`](../hardware/pcb/fab/): `palmchord-ge
 
 ## 8. Open questions
 
+Items marked "Decided" are closed; they stay in the list so the numbers do not change.
+
 1. **Charge rating of the 110 mAh cell.** Is it rated for 1C charging? If not, it needs a larger cell (the BOOST jumper stays open either way).
-2. **Silent finger switch.** Can a 3-pin 5.08 mm D2F-form silent switch be bought? Until one is found, the finger keys click (see [01-ergonomics-and-case-design.md](01-ergonomics-and-case-design.md)).
-3. **Left-hand order.** Should a left-hand variant of the BOM and CPL be generated (thumb switches on the bottom face, which may need two-sided assembly)?
+2. **Silent finger switch.** Can a 3-pin 5.08 mm D2F-form silent switch be bought? Until one is found, the finger keys click (see [01-ergonomics-and-case-design.md](01-ergonomics-and-case-design.md)). Decided 2026-11-28 (owner): no switch purchase until one more search for a silent switch of the same form (3-pin, 5.08 mm, D2F form) has been done. Search in progress, result to be added. The D2FC-F-7N(20M) stays the verified baseline.
+3. **Left-hand order.** Decided 2026-11-28 (owner): both hands, right hand first. Order the fab package as it is (right hand). A spare board of the five becomes a left-hand build later, with the three thumb switches hand-soldered on the back face. No left-hand BOM or placement variant is generated for v1 (4.7).
 4. **Measurements still missing.** Deep-sleep current, the USB shell's 0.8 mm drop below the module, and the EZ-Solder stack height are **UNVERIFIED**. Measure them on the first prototype.
-5. **Test points.** The board has no battery-line test points for current measurement and does not bring the SWD pads out. Add them in v2 if the prototype shows a need.
-6. **Fab choice.** JLCPCB is the default. Get a PCBWay quote only if you want a comparison.
+5. **Test points.** The board has no battery-line test points for current measurement and does not bring the SWD pads out. Add the battery-line test points in v2 if the prototype shows a need. SWD: decided 2026-11-28 (owner): v1 is unchanged, so on the slim (low-mount) build, recovery of a damaged bootloader means desoldering the controller. New v2 requirement: bring the two SWD signals out to test pads on the carrier. This needs two wires soldered from the pads on the controller's back.
+6. **Fab choice.** Decided 2026-11-28 (owner): JLCPCB is the fab for the order. Before ordering, the owner gets one PCBWay quote for comparison, using the files named in 7.4, step 12 (the Gerber zip, `bom-full.csv`, `palmchord-pos.csv`).
 
 ## Sources
 

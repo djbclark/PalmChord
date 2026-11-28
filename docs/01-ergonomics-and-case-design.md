@@ -115,6 +115,8 @@ The ergonomics research also suggests a capacitive "hand present" sensor on the 
 
 ### 2.7 Left-hand build
 
+Decided 2026-11-28 (owner): both hands, right hand first. The fab package is ordered as it is (right hand). The minimum order is five boards, so a spare board becomes a left-hand build later, with the three thumb switches hand-soldered on the back face. No left-hand BOM or placement variant is generated for v1 ([doc 02](02-electrical-design-and-bom.md), 4.7).
+
 The board is laid out for the right hand. Seen from the thumb face with the finger edge up, the index is at the left, the pinky at the right, and the thumb enters from the bottom left.
 
 For the left hand, use the **same board**, flipped about its short axis. The controller stays on the board's front (F, top copper) face, as in the right-hand build. Only the three thumb switches move, to the back (B) face: their footprints are duplicated there at the same x/y, marked DNP (*do not populate* by default). The sizing script mirrors the case.
@@ -186,7 +188,7 @@ Why mouse switches: they are built for this job (a resting finger, a flexion cli
 
 **Plainly: the verified finger switch clicks**, and no silent D2F-form switch has been verified as purchasable (3.1).
 
-1. **Try D2F-form silent mouse switches**, if a 3-pin 5.08 mm one can be bought (UNVERIFIED that one exists). The board takes them unchanged.
+1. **Try D2F-form silent mouse switches**, if a 3-pin 5.08 mm one can be bought (UNVERIFIED that one exists). The board takes them unchanged. Decided 2026-11-28 (owner): no switch purchase until one more search for a silent switch of the same form has been done. Search in progress, result to be added. The D2FC-F-7N(20M) stays the verified baseline.
 2. **Damp the mechanism**: a printed paddle on a damped, preloaded lever, inside a closed case (section 2.5). How much this helps is unknown.
 3. **v2 fallback**: an SMD light-touch tactile under each paddle, such as the Panasonic EVQ-Q2B02W (3.1). Needs a board revision.
 
@@ -305,7 +307,7 @@ The first thing to print, before buying anything: a solid copy of the case with 
 
 ## 5. Open questions
 
-1. **Silent finger switch.** Can a 3-pin, 5.08 mm, D2F-form silent mouse switch be bought? If not, v2 needs light-touch SMD switches under the paddles.
+1. **Silent finger switch.** Can a 3-pin, 5.08 mm, D2F-form silent mouse switch be bought? If not, v2 needs light-touch SMD switches under the paddles. Decided 2026-11-28 (owner): no switch purchase until one more search for a silent switch of the same form has been done (3.4). Search in progress, result to be added.
 2. **How loud is it?** No measured data exists. What level counts as stealthy at 1 m?
 3. **Small hands.** Hands that need a span under about 50 mm need the v2 narrower board (2.2). How narrow must it be? The grip-test dummy shows it.
 4. **Thumb paddle room** in the 8 mm stack over a 3.1 mm switch.
@@ -313,4 +315,4 @@ The first thing to print, before buying anything: a solid copy of the case with 
 6. **Hand-present sensor** as an automatic lock in v2?
 7. **Haptics after v1**: a coin-motor buzz is audible, so haptics are not a v1 feature (2.5). Is any quieter method worth a later board?
 8. **Scan import**: accept a Cosmos `hands.json` (bone lengths, joint data) as optional input?
-9. **Left-hand stack**: confirm the derived 9.9 mm in the case model.
+9. **Left-hand stack**: confirm the derived 9.9 mm in the case model. The left-hand build comes after the right-hand build, on a spare board (decided 2026-11-28, 2.7).
