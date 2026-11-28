@@ -4,7 +4,7 @@ These files are build outputs. Do not edit them by hand: change
 [`../gen_pcb.py`](../gen_pcb.py), let CI rebuild, and copy the new artifact here.
 
 Built by the `pcb` workflow (KiCad 10, container `kicad/kicad:10.0`) from commit
-`022e002`, run 46151951585. KiCad's design-rule check on that run reported
+`12290cd`, run 46153215075. KiCad's design-rule check on that run reported
 0 violations, 0 unconnected pads and 0 footprint errors ([`drc.rpt`](drc.rpt)).
 Nothing else has been tested: no board has been made yet.
 
@@ -25,7 +25,8 @@ Nothing else has been tested: no board has been made yet.
 ## Before you order
 
 1. The fab solders 6 parts of 4 kinds, all on the top face: 3 thumb switches,
-   the reset button, the power switch and the battery jack. You solder the four
+   the reset button, the power switch (C&K PCM12SMTR, chosen for its 0.3 A
+   rating: do not let the fab swap in a 50 mA look-alike) and the battery jack. You solder the four
    finger microswitches and the controller yourself.
 2. Board thickness is 1.6 mm; the case dimensions assume it.
 3. Look at the fab's placement preview before paying. Check that each part sits
