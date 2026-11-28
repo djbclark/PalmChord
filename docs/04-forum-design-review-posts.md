@@ -24,7 +24,7 @@ AI tools helped draft the design documents. A human (me) will build and test it.
 
 **Priorities, in order: Stealth > Comfort > Speed.**
 
-- **Stealth cost.** The case is a thin card, about 8 to 11 mm thick. I left out a vibration motor, because a coin-motor buzz is audible, and any outward-facing LED. The verified finger switch clicks. I found one likely quieter candidate of the same form, the Huano Silent (brown shell, white dot), but I have not measured its pin pitch and it has no sound figure. No source I used gave a sound level in dB for any switch.
+- **Stealth cost.** The case is a thin card, about 8 to 11 mm thick. I left out a vibration motor, because a coin-motor buzz is audible, and any outward-facing LED. The verified finger switch clicks. I found one likely quieter candidate of the same form, the Huano Silent (brown shell, white dot), but I have not measured its pin pitch and it has no sound figure. I am ordering two samples to measure. The only dB figure I saw is for a Kailh part of unknown shape, in a garbled search snippet, so I do not rely on it.
 - **Comfort cost.** Each finger only curls toward the palm: no second row, no sideways moves. The 40 mm board plus a finger switch sets a minimum grip span of about 50 mm (my estimate), so small hands may need a narrower v2 board. Paddles are printed per hand from measurements. I plan to print a dummy grip-test case and carry it in a pocket for some days before ordering boards. The ergonomics are untested.
 - **Speed cost.** Seven keys give 127 chords, and 95 are comfortable. ZMK combos use a 50 ms default window, so every keystroke waits. I have no typing-speed data and make no speed claim.
 
@@ -83,7 +83,7 @@ For the ZMK Discord and the Inkeys Zulip. Each message stands alone and is under
 ```text
 Switch question for a pocket chorder (7 keys, ZMK, nice!nano v2). Stealth is my top priority, and my finger switch clicks.
 
-Finger keys: Omron D2FC-F-7N(20M) mouse microswitch, 0.59 +-0.15 N, pushed by a printed paddle. It is the only part of that form I could verify and order. The one likely quieter candidate is the Huano Silent (brown shell, white dot), sold as quieter, with no datasheet, no dB figure and an unmeasured pin pitch. Kailh CMI627301D07 is sold as silent, but it is a 6 x 6 square form, from one retailer, out of stock. Thumb keys: Omron B3FS-1000P, 0.98 +-0.29 N. I have no dB figure for any of them.
+Finger keys: Omron D2FC-F-7N(20M) mouse microswitch, 0.59 +-0.15 N, pushed by a printed paddle. It is the only part of that form I could verify and order. The one likely quieter candidate is the Huano Silent (brown shell, white dot), sold as quieter, with no datasheet, no dB figure and an unmeasured pin pitch. I am ordering two samples to measure it. Kailh CMI627301D07 is sold as silent, but it is a 6 x 6 square form, from one retailer, out of stock. Thumb keys: Omron B3FS-1000P, 0.98 +-0.29 N. I have no dB figure for any of them.
 
 Plan: damp the paddle in a closed case. Fallback: Panasonic EVQ-Q2B02W (0.5 N) under each paddle on a v2 board.
 
