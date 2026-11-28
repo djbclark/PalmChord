@@ -398,7 +398,7 @@ The fab package is in [`hardware/pcb/fab/`](../hardware/pcb/fab/): `palmchord-ge
 1. Inspect each board, then do the continuity checks in 1.2 and mark the power switch's ON position.
 2. Solder the four finger switches: COM end at the "C" pad, body butted against the edge, pins flat on the pads. Iron at 270-300 C (Typeractive's guidance).
 3. Fit the controller component side up, mount (a), (b) or (c) from 1.4.
-4. Check battery polarity (1.2). Before the first charge, confirm that the cell is rated for 1C charging (1.2, "Charge rate"); if you cannot confirm it, do not charge this cell from the board. Then plug in, switch on, and flash the firmware over USB ([03-firmware-architecture-adr.md](03-firmware-architecture-adr.md)).
+4. Check battery polarity (1.2). Before the first charge, confirm that the cell is rated for 1C charging (1.2, "Charge rate"); if you cannot confirm it, do not charge this cell from the board. USB powers the board alone, and the cell charges whenever USB is connected with the cell plugged in and the power switch on. So until the rating is confirmed, flash with the battery unplugged or the power switch off. Once it is confirmed, plug the battery in, switch on, and flash the firmware over USB ([03-firmware-architecture-adr.md](03-firmware-architecture-adr.md)).
 
 ## 8. Open questions
 
