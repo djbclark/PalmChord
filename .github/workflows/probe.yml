@@ -1,0 +1,17 @@
+name: probe
+on:
+  push:
+    paths: ["hardware/pcb/probe.py", ".github/workflows/probe.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      image: kicad/kicad:10.0
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 hardware/pcb/probe.py
