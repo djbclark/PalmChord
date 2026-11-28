@@ -8,10 +8,12 @@ on:
   push:
     paths:
       - "hardware/pcb/**"
+      - "!hardware/pcb/fab/**"
       - ".github/workflows/pcb.yml"
   pull_request:
     paths:
       - "hardware/pcb/**"
+      - "!hardware/pcb/fab/**"
       - ".github/workflows/pcb.yml"
   workflow_dispatch:
 
