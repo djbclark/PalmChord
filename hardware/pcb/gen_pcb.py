@@ -53,10 +53,10 @@ FINGER_CHANNEL_Y = {"I": 8.0, "M": 7.2, "R": 6.4, "P": 5.6}
 # --- bill of materials -------------------------------------------------------
 # ref -> (value, footprint label, LCSC part, fab-assembled?, note)
 PARTS = {
-    "SW_N": ("B3FS-1000P", "Omron B3FS 6x6 SMD", "", True, "thumb near key"),
-    "SW_C": ("B3FS-1000P", "Omron B3FS 6x6 SMD", "", True, "thumb centre key"),
-    "SW_F": ("B3FS-1000P", "Omron B3FS 6x6 SMD", "", True, "thumb far key"),
-    "SW_RST": ("B3U-1000P", "Omron B3U SMD", "", True, "reset, double tap = bootloader"),
+    "SW_N": ("B3FS-1000P", "Omron B3FS 6x6 SMD", "C271750", True, "thumb near key"),
+    "SW_C": ("B3FS-1000P", "Omron B3FS 6x6 SMD", "C271750", True, "thumb centre key"),
+    "SW_F": ("B3FS-1000P", "Omron B3FS 6x6 SMD", "C271750", True, "thumb far key"),
+    "SW_RST": ("B3U-1000P", "Omron B3U SMD", "C231329", True, "reset, double tap = bootloader"),
     "SW_PWR": ("MSK12C02", "SPDT slide, PCM12 pattern", "C431540", True, "battery power switch"),
     "J_BAT": ("S2B-PH-SM4-TB", "JST PH 2-pin SMD horizontal", "C295747", True, "battery jack"),
     "SW_I": ("D2F-form microswitch", "edge lap mount, 3 pads at 5.08 mm", "C5157566", False, "index, hand-soldered"),
