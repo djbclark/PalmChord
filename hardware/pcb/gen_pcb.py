@@ -57,7 +57,9 @@ PARTS = {
     "SW_C": ("B3FS-1000P", "Omron B3FS 6x6 SMD", "C271750", True, "thumb centre key"),
     "SW_F": ("B3FS-1000P", "Omron B3FS 6x6 SMD", "C271750", True, "thumb far key"),
     "SW_RST": ("B3U-1000P", "Omron B3U SMD", "C231329", True, "reset, double tap = bootloader"),
-    "SW_PWR": ("MSK12C02", "SPDT slide, PCM12 pattern", "C431540", True, "battery power switch"),
+    # C&K PCM12SMTR is rated 0.3 A at 6 V DC. The cheaper MSK12C02 look-alike is
+    # rated 50 mA, less than the 100 mA charge current that passes through this switch.
+    "SW_PWR": ("PCM12SMTR", "C&K PCM12 SPDT slide", "C221841", True, "battery power switch, 0.3 A at 6 V DC"),
     "J_BAT": ("S2B-PH-SM4-TB", "JST PH 2-pin SMD horizontal", "C295747", True, "battery jack"),
     "SW_I": ("D2F-form microswitch", "edge lap mount, 3 pads at 5.08 mm", "C5157566", False, "index, hand-soldered"),
     "SW_M": ("D2F-form microswitch", "edge lap mount, 3 pads at 5.08 mm", "C5157566", False, "middle, hand-soldered"),
@@ -235,7 +237,7 @@ def build_board(out):
     (bn,) = setnet(j, 1, "GND")
     for p, _, _ in pads(j, "MP"):
         p.SetNet(net("GND"))
-    sw = place("Button_Switch_SMD", "SW_SPDT_PCM12", "SW_PWR", "MSK12C02", SLIDE[0], SLIDE[1], rot=90, nosilk=True)
+    sw = place("Button_Switch_SMD", "SW_SPDT_PCM12", "SW_PWR", "PCM12SMTR", SLIDE[0], SLIDE[1], rot=90, nosilk=True)
     (s_on,) = setnet(sw, 1, "RAW")
     (s_com,) = setnet(sw, 2, "BAT_P")
     assert s_on[0] < 77 and s_on[1] > s_com[1], f"slide switch orientation is wrong: {s_on} {s_com}"
