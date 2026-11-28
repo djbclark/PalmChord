@@ -2,7 +2,7 @@
 
 **Summary.** PalmChord is a pocketable, one-handed chording keyboard that talks Bluetooth LE. A *chording keyboard* types a character when you press a combination of keys (a *chord*) together, so a few keys can cover a whole alphabet. PalmChord has seven keys: four fingers squeeze one long edge of a thin, card-shaped case toward the palm, and the thumb presses three keys on its face. This document covers the hand position, the case, the switches and a planned hand-sizing script, judged in strict order by **stealth, then comfort, then typing speed**. Nothing here has been tested on a hand yet.
 
-> **Top open risk: the finger switches click.** No *silent* switch in the D2F (mouse microswitch) form could be verified as purchasable. The verified, orderable baseline, the Omron D2FC-F-7N, clicks audibly. No source used for this design contains a measured sound level for any switch. Section 3.4 gives the three-step noise plan.
+> **Top open risk: the finger switches click.** No *silent* switch in the D2F (mouse microswitch) form has been verified. The verified, orderable baseline, the Omron D2FC-F-7N, clicks audibly. One likely quieter candidate, the Huano Silent, is **UNVERIFIED** (pin pitch not measured, no sound figure). No source used for this design contains a measured sound level for any switch. Section 3.4 gives the three-step noise plan.
 
 > **Second risk: the ergonomics are untested.** No prototype exists. The first step is to print the dummy grip-test case (section 4.6) and hold it in a pocket for some days, **before** ordering boards.
 
@@ -161,7 +161,7 @@ Forces are operating forces at the switch. "No dB" means no measured sound level
 | **Mouse microswitch, D2F form**: Omron D2FC-F-7N(20M), LCSC C5157566 | 0.59 +-0.15 N | pretravel 0.3 +-0.2 mm; over-travel 0.2 min | Audible click; no dB | body 12.8 x 5.8 x 6.5; plunger tip 7.35 max | 20 million | 3 pins, 5.08 mm pitch; lap-mounted on the edge | **Finger baseline**: verified, orderable, clicks |
 | Mouse microswitch: Omron D2F-01F, LCSC C403989 | 0.74 N max | 0.5 max; over-travel 0.25 min | Audible click; no dB | 12.8 x 5.8; height UNVERIFIED | 1 million | Same | Alternative |
 | **Silent mouse switch**: Kailh CMI627301D07 | 70 +-15 gf | 0.25 +-0.1 | Sold as silent; no dB | 7.3 free position: the 6 x 6 square form, **not D2F** | 3 million | Not a drop-in | One retailer, out of stock ([listing](https://us.maxgaming.com/us/other-accessories/silent-switch-for-mice-4-pack)) |
-| Silent D2F-form (Kailh, Huano, TTC) | UNVERIFIED | UNVERIFIED | Sold as quieter; no dB | UNVERIFIED | UNVERIFIED | 3-pin 5.08 mm drop-in UNVERIFIED | **Hoped-for finger switch; not verified purchasable** |
+| Silent D2F-form (Kailh, Huano, TTC) | UNVERIFIED | UNVERIFIED | Sold as quieter; no dB | UNVERIFIED | UNVERIFIED | 3-pin 5.08 mm drop-in UNVERIFIED | **Hoped-for finger switch; the Huano Silent is one likely candidate, UNVERIFIED** |
 | **Top-actuated SMD tactile**: Omron B3FS-1000P, LCSC C271750 | 0.98 +-0.29 N | 0.25 +0.2/-0.1 | Tactile click; no dB | 3.1 | 1 million | SMD, fab-assembled | **Thumb choice** |
 | Light-touch SMD tactile: Panasonic EVQ-Q2B02W, LCSC C5638644 | 0.5 N | 0.20 | No dB | 2.5 | 2 million | SMD, other footprint: not drop-in | Lighter thumb option; v2 finger fallback |
 | Small SMD tactile: Alps SKRPACE010, LCSC C139797 | 2.6 N | n/a | n/a | 2.5 | 50,000 | SMD | **Rejected**: too stiff, short life |
@@ -186,9 +186,9 @@ Why mouse switches: they are built for this job (a resting finger, a flexion cli
 
 ### 3.4 The noise problem and the three-step plan
 
-**Plainly: the verified finger switch clicks**, and no silent D2F-form switch has been verified as purchasable (3.1).
+**Plainly: the verified finger switch clicks**, and no silent D2F-form switch has been verified (3.1). One likely quieter candidate exists, the Huano Silent, but its pin pitch is not measured and it has no sound figure.
 
-1. **Try D2F-form silent mouse switches**, if a 3-pin 5.08 mm one can be bought (UNVERIFIED that one exists). The board takes them unchanged. Decided 2026-11-28 (owner): no switch purchase until one more search for a silent switch of the same form has been done. Search in progress, result to be added. The D2FC-F-7N(20M) stays the verified baseline.
+1. **Try D2F-form silent mouse switches**, if a 3-pin 5.08 mm one can be bought (UNVERIFIED that one fits; one likely candidate is below). The board takes them unchanged. Decided 2026-11-28 (owner): no switch purchase until one more search for a silent switch of the same form has been done. Search result (2026-11-28): one likely candidate, the Huano Silent (brown shell, white dot). Sellers describe a 3-pin rectangular switch of 12.8 x 5.8 x 6.5 mm, the D2FC body size, and call it quieter, not silent. No sound figure and no datasheet were found. Its pin pitch, pin order and force are **UNVERIFIED** (sellers give about 50 to 80 gf and disagree). Next step: buy two samples, measure the pin pitch with calipers and find the pin order with a meter before buying more. Sellers seen: [gamerswitches.de](https://gamerswitches.de/en/product/huano-silent-white-dot/), [ausmodshop.com](https://ausmodshop.com/products/huano-brown-white-silent-micro-switch). Kailh's silent mouse switches are a square 6.2 mm form and do not fit. The D2FC-F-7N(20M) stays the verified baseline.
 2. **Damp the mechanism**: a printed paddle on a damped, preloaded lever, inside a closed case (section 2.5). How much this helps is unknown.
 3. **v2 fallback**: an SMD light-touch tactile under each paddle, such as the Panasonic EVQ-Q2B02W (3.1). Needs a board revision.
 
@@ -301,13 +301,13 @@ The first thing to print, before buying anything: a solid copy of the case with 
 - A set of variants: three spans (computed and +-3 mm) and three stagger scales (0.5, 1.0, 1.5 x computed; **UNVERIFIED** starter values). Optionally the three thicknesses, 8, 9.8 and 11 mm.
 - Carry each in a pocket for some days; grip it sitting, standing, walking. Note sore spots, unreachable keys, and whether the outline shows through fabric. Enter `preferred_span` and re-run.
 
-**Build order after that:** fix span, stagger and thickness; print the stop strip and one real case; order boards ([doc 02](02-electrical-design-and-bom.md)) and fit EZ-Solder sockets; solder D2FC-F-7N switches (and a silent D2F part on another board if one can be bought); test noise and accidental presses in a real pocket. Only then build the slim low-mount version.
+**Build order after that:** fix span, stagger and thickness; print the stop strip and one real case; order boards ([doc 02](02-electrical-design-and-bom.md)) and fit EZ-Solder sockets; solder D2FC-F-7N switches (and a quieter D2F-form part on another board if one can be bought; the Huano Silent is the likely candidate, UNVERIFIED); test noise and accidental presses in a real pocket. Only then build the slim low-mount version.
 
 ---
 
 ## 5. Open questions
 
-1. **Silent finger switch.** Can a 3-pin, 5.08 mm, D2F-form silent mouse switch be bought? If not, v2 needs light-touch SMD switches under the paddles. Decided 2026-11-28 (owner): no switch purchase until one more search for a silent switch of the same form has been done (3.4). Search in progress, result to be added.
+1. **Silent finger switch.** Can a 3-pin, 5.08 mm, D2F-form silent mouse switch be bought? If not, v2 needs light-touch SMD switches under the paddles. Decided 2026-11-28 (owner): no switch purchase until one more search for a silent switch of the same form has been done (3.4). Search done 2026-11-28: one likely candidate, the Huano Silent, with its pin pitch not measured and no sound figure, so **UNVERIFIED** (see 3.4, item 1).
 2. **How loud is it?** No measured data exists. What level counts as stealthy at 1 m?
 3. **Small hands.** Hands that need a span under about 50 mm need the v2 narrower board (2.2). How narrow must it be? The grip-test dummy shows it.
 4. **Thumb paddle room** in the 8 mm stack over a 3.1 mm switch.

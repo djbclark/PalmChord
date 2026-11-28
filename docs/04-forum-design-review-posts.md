@@ -11,12 +11,12 @@ For r/ErgoMechKeyboards, KeebTalk and Hackaday.io. One shared body, then a note 
 ### Title options
 
 1. PalmChord: a pocket 7-key chorder for smart glasses. Design only. Please roast it.
-2. I designed a Bluetooth chording card for typing inside a trouser pocket. The switches still click.
+2. I designed a Bluetooth chording card for typing inside a trouser pocket. The switch I can verify still clicks.
 3. Can a pocket chorder be quiet? Design review for PalmChord (nothing built yet)
 
 ### TL;DR
 
-PalmChord is a design for a pocketable, seven-key Bluetooth LE chorder for typing with smart glasses, and nothing has been built, printed or measured yet. The finger switches click, so my top priority, stealth, is not met today. I want critique of the switch choice, the case, the controller mount and the chord timing before I order boards.
+PalmChord is a design for a pocketable, seven-key Bluetooth LE chorder for typing with smart glasses, and nothing has been built, printed or measured yet. The finger switch I can verify clicks, and the one quieter candidate I found is unmeasured, so my top priority, stealth, is not met today. I want critique of the switch choice, the case, the controller mount and the chord timing before I order boards.
 
 ### Body
 
@@ -24,7 +24,7 @@ AI tools helped draft the design documents. A human (me) will build and test it.
 
 **Priorities, in order: Stealth > Comfort > Speed.**
 
-- **Stealth cost.** The case is a thin card, about 8 to 11 mm thick. I left out a vibration motor, because a coin-motor buzz is audible, and any outward-facing LED. I found no silent switch of the same form, so the finger keys click. No source I used gave a sound level in dB for any switch.
+- **Stealth cost.** The case is a thin card, about 8 to 11 mm thick. I left out a vibration motor, because a coin-motor buzz is audible, and any outward-facing LED. The verified finger switch clicks. I found one likely quieter candidate of the same form, the Huano Silent (brown shell, white dot), but I have not measured its pin pitch and it has no sound figure. No source I used gave a sound level in dB for any switch.
 - **Comfort cost.** Each finger only curls toward the palm: no second row, no sideways moves. The 40 mm board plus a finger switch sets a minimum grip span of about 50 mm (my estimate), so small hands may need a narrower v2 board. Paddles are printed per hand from measurements. I plan to print a dummy grip-test case and carry it in a pocket for some days before ordering boards. The ergonomics are untested.
 - **Speed cost.** Seven keys give 127 chords, and 95 are comfortable. ZMK combos use a 50 ms default window, so every keystroke waits. I have no typing-speed data and make no speed claim.
 
@@ -58,7 +58,7 @@ To keep room for experiments, the same firmware has a RAW layer, switched by a c
 
 **Roast my design. Specific answers welcome.**
 
-1. **The quiet finger switch.** Has anyone bought a silent, 3-pin, 5.08 mm, D2F-form mouse switch (Kailh, Huano, TTC)? If not, is a damped paddle in a closed case worth trying before I fall back to a Panasonic EVQ-Q2B02W light-touch SMD under each paddle?
+1. **The quiet finger switch.** Has anyone measured or used the Huano Silent (brown shell, white dot) in a D2F footprint? I need its pin pitch, pin order and any noise figure. If it does not work, is a damped paddle in a closed case worth trying before I fall back to a Panasonic EVQ-Q2B02W light-touch SMD under each paddle?
 2. **The paddle and case.** The D2FC fires after 0.3 +-0.2 mm and allows at least 0.2 mm more travel. Can a 3D-printed stop land reliably inside that window, or do I need an adjustable stop? Will the thumb paddles fit in an 8 mm stack over a 3.1 mm switch?
 3. **The pocket enclosure and the controller.** The nice!nano's USB-C shell sticks out about 0.8 mm below the module. That split is inferred, not measured. Is the low mount worth the shim, the tape and the unreachable SWD pads, compared with sockets?
 4. **Chord timing.** Every chord key must land within 50 ms of the first. Does a longer `timeout-ms` get close to chord-on-release in practice? Which value would you start with? Or does this need custom firmware?
@@ -83,11 +83,11 @@ For the ZMK Discord and the Inkeys Zulip. Each message stands alone and is under
 ```text
 Switch question for a pocket chorder (7 keys, ZMK, nice!nano v2). Stealth is my top priority, and my finger switch clicks.
 
-Finger keys: Omron D2FC-F-7N(20M) mouse microswitch, 0.59 +-0.15 N, pushed by a printed paddle. It is the only part of that form I could verify and order. I found no silent 3-pin 5.08 mm D2F-form switch. Kailh CMI627301D07 is sold as silent, but it is a 6 x 6 square form, from one retailer, out of stock. Thumb keys: Omron B3FS-1000P, 0.98 +-0.29 N. I have no dB figure for any of them.
+Finger keys: Omron D2FC-F-7N(20M) mouse microswitch, 0.59 +-0.15 N, pushed by a printed paddle. It is the only part of that form I could verify and order. The one likely quieter candidate is the Huano Silent (brown shell, white dot), sold as quieter, with no datasheet, no dB figure and an unmeasured pin pitch. Kailh CMI627301D07 is sold as silent, but it is a 6 x 6 square form, from one retailer, out of stock. Thumb keys: Omron B3FS-1000P, 0.98 +-0.29 N. I have no dB figure for any of them.
 
 Plan: damp the paddle in a closed case. Fallback: Panasonic EVQ-Q2B02W (0.5 N) under each paddle on a v2 board.
 
-Question: has anyone found a quiet switch that works in this role?
+Question: has anyone measured or used the Huano Silent in a D2F footprint?
 
 Design only, nothing built. AI tools helped draft the design docs; a human (me) will build and test it. <REPO_URL>
 ```
