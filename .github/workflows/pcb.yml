@@ -1,0 +1,49 @@
+name: pcb
+
+# Generates the PalmChord carrier PCB from hardware/pcb/gen_pcb.py with KiCad's
+# own Python API, runs KiCad's design-rule check, and exports the fabrication
+# package (Gerbers, drill, position file, BOM, renders) as a build artifact.
+
+on:
+  push:
+    paths:
+      - "hardware/pcb/**"
+      - "!hardware/pcb/fab/**"
+      - ".github/workflows/pcb.yml"
+  pull_request:
+    paths:
+      - "hardware/pcb/**"
+      - "!hardware/pcb/fab/**"
+      - ".github/workflows/pcb.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      # kicad/kicad:10.0, pinned by digest so a retagged image cannot change the
+      # fabrication files. This is the digest that built hardware/pcb/fab/.
+      image: kicad/kicad@sha256:3f4a01786dfbe803a65f345c3342b765db9add913f5e9448f8356793714ddc34
+      options: --user root
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Generate, check and export
+        run: |
+          set -eu
+          cd hardware/pcb
+          sh ./build.sh
+
+      - name: Upload fabrication package
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: palmchord-pcb
+          path: hardware/pcb/build/
+          if-no-files-found: warn
