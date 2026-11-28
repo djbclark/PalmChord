@@ -23,13 +23,18 @@ LIBROOT = os.environ.get("KICAD_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
 
 # --- placement ---------------------------------------------------------------
 FINGER_X = {"I": 12.0, "M": 31.0, "R": 50.0, "P": 69.0}   # switch centres on the top edge
-# D2F-form microswitch pins left to right (pads 1, 2, 3). Only COM and NO are
-# wired; set this from the switch datasheet. NC is soldered for strength only.
+# D2F-form microswitch pins, left to right seen from the thumb face (pads 1,
+# 2, 3). Omron D2F is COM, NO, NC and D2FC-F-7N is COM, NO, dummy, both with the
+# plunger at the COM end, so every finger switch is soldered with its plunger
+# end towards the index side (pad 1, marked "C" on the silkscreen). Only COM
+# and NO are wired; the third pad is a solder anchor with no net, because the
+# D2FC datasheet forbids connecting its dummy terminal.
 D2F_ROLES = ("COM", "NO", "NC")
+PLUNGER_OFFSET_X = -2.0   # plunger centre is 4.4 mm from the COM end of the 12.8 mm body
 THUMB = {"N": (13.0, 32.0), "C": (21.5, 23.5), "F": (30.0, 15.0)}  # B3FS centres, 12 mm pitch at 45 deg
 NANO = (63.4, 29.0)        # nice!nano centre, USB-C facing the right edge
 JST = (38.5, 31.0)         # battery jack, plug entry facing up (towards the battery bay)
-SLIDE = (77.6, 10.0)       # power slide switch, lever over the right edge
+SLIDE = (77.6, 12.5)       # power slide switch, lever over the right edge
 RESET = (40.0, 23.2)
 HOLES = [(3.5, 10.0), (3.5, 36.5), (40.5, 3.6), (77.7, 3.4)]
 BATTERY_BAY = (43.0, 6.0, 73.0, 19.0)   # keep tall parts out: 30 x 12 x 3 mm cell lies here
@@ -79,7 +84,7 @@ def write_custom_footprints(pretty):
                 f'  (fp_text value "nice!nano v2" (at 0 2) (layer "F.Fab") {font})\n' + "\n".join(lines + pads) + "\n)\n")
     # D2F-form microswitch lap-mounted on the board edge. Origin: on the edge,
     # at the middle pin. The body (12.8 x 6.5 mm, 5.8 thick) hangs outside.
-    pads = [f'  (pad "{i + 1}" smd rect (at {(i - 1) * 5.08:.2f} 2.3) (size 2.2 4.0) (layers "F.Cu" "F.Mask"))' for i in range(3)]
+    pads = [f'  (pad "{i + 1}" smd rect (at {(i - 1) * 5.08:.2f} 2.5) (size 2.2 4.0) (layers "F.Cu" "F.Mask"))' for i in range(3)]
     box = [(-6.4, 0, 6.4, 0), (6.4, 0, 6.4, -6.5), (6.4, -6.5, -6.4, -6.5), (-6.4, -6.5, -6.4, 0)]
     lines = [f'  (fp_line (start {a} {b}) (end {c} {d}) (stroke (width 0.12) (type solid)) (layer "F.Fab"))' for a, b, c, d in box]
     with open(os.path.join(pretty, "D2F_EdgeLap.kicad_mod"), "w") as f:
@@ -132,12 +137,17 @@ def build_board(out):
         v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); v.SetNet(net(netname))
         board.Add(v)
 
-    def place(lib, name, ref, value, x, y, rot=0.0, bottom=False, dnp=False):
+    def place(lib, name, ref, value, x, y, rot=0.0, bottom=False, dnp=False, nosilk=False):
         path = lib if os.path.isdir(lib) else os.path.join(LIBROOT, lib + ".pretty")
         fp = pcbnew.FootprintLoad(path, name)
         if fp is None:
             sys.exit(f"footprint not found: {lib}:{name}")
         fp.SetReference(ref); fp.SetValue(value)
+        fp.Reference().SetVisible(False)   # our own silk labels are clearer than reference designators
+        if nosilk:
+            for g in fp.GraphicalItems():
+                if g.GetLayer() == pcbnew.F_SilkS:
+                    g.SetLayer(pcbnew.F_Fab)
         board.Add(fp)
         fp.SetPosition(pt(x, y))
         if bottom:
@@ -171,9 +181,10 @@ def build_board(out):
     # nice!nano: -90 puts the USB end (footprint -y) at the right edge.
     u1 = place(custom, "NiceNano_v2", "U1", "nice!nano v2", NANO[0], NANO[1], rot=-90)
     pin = {}
+    gpio_net = {gpio: f"KEY_{key}" for key, gpio in KEY_GPIO.items()}
     for num, name in NANO_PINS.items():
-        used = name in KEY_GPIO.values() or name in ("GND", "RAW", "RST")
-        (xy,) = setnet(u1, num, name if used else f"NC_{name}")
+        netname = gpio_net.get(name) or (name if name in ("GND", "RAW", "RST") else f"NC_{name}")
+        (xy,) = setnet(u1, num, netname)
         pin.setdefault(name, []).append(xy)
     raw, rst = pin["RAW"][0], pin["RST"][0]
     assert raw[0] > 75 and raw[1] > 30, f"nice!nano orientation is wrong: RAW at {raw}"
@@ -202,13 +213,14 @@ def build_board(out):
     }
     for key, (x0, y0) in THUMB.items():
         top = place("Button_Switch_SMD", "SW_SPST_Omron_B3FS-100xP", f"SW_{key}", "B3FS-1000P", x0, y0)
-        bot = place("Button_Switch_SMD", "SW_SPST_Omron_B3FS-100xP", f"SW_{key}L", "B3FS-1000P (left-hand build)", x0, y0, bottom=True, dnp=True)
+        bot = place("Button_Switch_SMD", "SW_SPST_Omron_B3FS-100xP", f"SW_{key}L", "B3FS-1000P (left-hand build)", x0, y0, rot=180, bottom=True, dnp=True)
         name = f"KEY_{key}"
         sx, sy = max(setnet(top, 1, name))
         gx, gy = min(setnet(top, 2, "GND"))
         setnet(bot, 1, name); setnet(bot, 2, "GND")
         v = (sx + 1.6, sy)
-        track([(sx, sy), v], name, F); track([(sx, sy), v], name, B); via(v[0], v[1], name)
+        # Both pad-1 lands of each switch are joined on the board, on both faces.
+        track([(sx - 8.0, sy), (sx, sy), v], name, F); track([(sx - 8.0, sy), (sx, sy), v], name, B); via(v[0], v[1], name)
         track([(gx, gy), (gx - 1.6, gy)], "GND", F, 0.4); via(gx - 1.6, gy, "GND")
         track(routes[key](v) + [pin[KEY_GPIO[key]][0]], name, F)
 
@@ -218,16 +230,17 @@ def build_board(out):
     (bn,) = setnet(j, 1, "GND")
     for p, _, _ in pads(j, "MP"):
         p.SetNet(net("GND"))
-    sw = place("Button_Switch_SMD", "SW_SPDT_PCM12", "SW_PWR", "MSK12C02", SLIDE[0], SLIDE[1], rot=90)
+    sw = place("Button_Switch_SMD", "SW_SPDT_PCM12", "SW_PWR", "MSK12C02", SLIDE[0], SLIDE[1], rot=90, nosilk=True)
     (s_on,) = setnet(sw, 1, "RAW")
     (s_com,) = setnet(sw, 2, "BAT_P")
     assert s_on[0] < 77 and s_on[1] > s_com[1], f"slide switch orientation is wrong: {s_on} {s_com}"
     track([bp, (bp[0], 36.9)], "BAT_P", F, 0.4); via(bp[0], 36.9, "BAT_P")
     track([bn, (bn[0], 36.9)], "GND", F, 0.4); via(bn[0], 36.9, "GND")
     bv = (73.6, s_com[1])
-    track([(bp[0], 36.9), (bp[0], 38.6), (79.0, 38.6), (79.0, 16.5), (bv[0], 16.5), bv], "BAT_P", B, 0.4)
+    ry = SLIDE[1] + 5.0
+    track([(bp[0], 36.9), (bp[0], 38.6), (78.0, 38.6), (79.0, 37.6), (79.0, ry + 1.5), (bv[0], ry + 1.5), bv], "BAT_P", B, 0.4)
     via(bv[0], bv[1], "BAT_P"); track([bv, s_com], "BAT_P", F, 0.4)
-    track([s_on, (74.6, s_on[1]), (74.6, 15.0), (79.0, 15.0), (79.0, raw[1]), raw], "RAW", F, 0.4)
+    track([s_on, (74.6, s_on[1]), (74.6, ry), (79.0, ry), (79.0, raw[1]), raw], "RAW", F, 0.4)
 
     r = place("Button_Switch_SMD", "SW_SPST_B3U-1000P", "SW_RST", "B3U-1000P", RESET[0], RESET[1])
     (r_gnd,) = setnet(r, 1, "GND")
@@ -273,11 +286,12 @@ def build_board(out):
 
     for key, x0 in FINGER_X.items():
         text(key, x0, 10.2 if key in ("I", "M") else 9.4, 1.2)
+        text("C", x0 - 7.3, 2.5, 1.0)
     for key, (x0, y0) in THUMB.items():
         text(key, x0 - 6.6, y0 - 1.5, 1.2)
-    text("+", bp[0] - 1.6 if bp[0] < bn[0] else bp[0] + 1.6, 30.2, 1.4)
-    text("BAT: check polarity", JST[0], 37.4 if False else 26.6, 0.8)
-    text("PWR", 72.2, 5.2, 0.8); text("RST", RESET[0], 21.2, 0.8)
+    side = -1.0 if bp[0] < bn[0] else 1.0
+    text("+", JST[0] + side * 5.6, bp[1], 1.4); text("-", JST[0] - side * 5.6, bn[1], 1.4)
+    text("PWR", 71.6, SLIDE[1], 0.8); text("RST", RESET[0], 21.0, 0.8)
     text("PalmChord v1  right hand: this face = thumb", 26.0, 38.6, 0.8)
     text("PalmChord v1  left hand: this face = thumb", 40.0, 38.0, 0.8, layer=pcbnew.B_SilkS)
     bx0, by0, bx1, by1 = BATTERY_BAY
