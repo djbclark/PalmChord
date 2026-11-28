@@ -49,6 +49,8 @@ A bar or fob pressed into the palm, like c7k, is 10-15 mm thick. It forces a tig
 
 That span matches handle research. Kong et al. 2009 ([doi](https://doi.org/10.1080/00140130802422481)) tested spans of 45-65 mm on 46 men. 50 and 55 mm were the most comfortable and strongest; 65 mm was the worst. The best span was 27-29% of hand length. For the median US Army woman (hand length 180 mm, [ANSUR II](https://www.openlab.psu.edu/ansur2/)) that is about 49-52 mm; for the median man (193 mm), about 52-56 mm.
 
+**Small hands.** The 40 mm board plus the finger switch sets a minimum grip span of about 50 mm (estimate). A hand that needs a smaller span needs the v2 narrower board. For example, for a 165 mm hand, 0.28 x hand length is about 46 mm. The grip-test dummy print (4.6) shows whether a hand fits.
+
 ### 2.3 Grip and motion
 
 - **One flexion action per finger.** Each finger only curls toward the palm, in the plane of the card. No sideways or outward moves, no second row.
@@ -71,11 +73,13 @@ Seven keys: **I, M, R, P** (index, middle, ring, pinky) on the finger edge, and 
 | Finger switch centres I, M, R, P | x = 12, 31, 50, 69 on the top edge (19 mm pitch) |
 | Finger plunger centres | x = 10, 29, 48, 67 (2.0 mm toward the index, at the switch's COM end) |
 | Thumb keys N, C, F | (13, 32), (21.5, 23.5), (30, 15) |
-| nice!nano controller | centre (63.4, 29); spans x 48.2-81.2, y 20.1-37.9; overhangs the right edge by about 1.2 mm |
+| nice!nano controller | centre (63.4, 29); spans x 48.2-81.2, y 20.1-37.9; overhangs the right edge by about 1.2 mm; USB-C shell front at about x = 82.3 |
 | Battery bay | x 43-73, y 6-19 |
 | Battery jack, reset button | (38.5, 31), (40, 23.2) |
 | Power slide switch | (77.6, 12.5), lever over the right edge |
 | M2 mounting holes | (3.5, 10), (3.5, 36.5), (40.5, 3.6), (77.7, 3.4) |
+
+**Pin map** (from [`hardware/pcb/fab/pinmap.md`](../hardware/pcb/fab/pinmap.md), checked against the vendor pinout image): I = pad 8, P0.24; M = pad 7, P0.22; R = pad 6, P0.20; P = pad 5, P0.17; N = pad 12, P1.06; C = pad 11, P1.04; F = pad 10, P0.11. Each key switches its pin to ground. The full table is in doc 02, section 2.
 
 Hard over-travel stops in the case take the finger load, never the switch or its solder joints (section 2.6).
 
@@ -91,7 +95,7 @@ Hard over-travel stops in the case take the finger load, never the switch or its
 
 **No measured data.** None of the research reports contains a measured sound level (dB) for any switch, mouse or pocketed device. Whether PalmChord can be heard at 1 m in a quiet room is unknown.
 
-**Haptics.** The v1 board has no vibration motor and no footprints for one; two controller pins are left free in case a later board adds it. The switch research warns that a motor buzz in a pocket may be audible itself, so it is an experiment for later, not a v1 feature.
+**Haptics.** The v1 board has no vibration motor and no footprints for one; two controller pins are left free in case a later board adds it. A coin-motor buzz is audible, so haptics are not a v1 feature.
 
 ### 2.6 Accidental presses in a pocket
 
@@ -104,7 +108,7 @@ A pocket presses on the device all day. No sourced data exists on accidental-pre
 | **Over-travel stops** | A hard stop catches each paddle just after the switch fires. The D2FC fires after 0.3 +-0.2 mm and allows at least 0.2 mm more (*over-travel*). The stop must land in that window, so its gap is printed as a test strip (section 4.4). | Tune on prints |
 | **Typing lock** | A firmware *lock layer*: every key is inert except an unlock chord. Entered by a chord; meant to engage by itself when idle. | Details in [doc 03](03-firmware-architecture-adr.md) |
 | **Sleep** | Deep sleep when idle; any key wakes it, since each key has its own input pin. | Doc 03 |
-| **Power switch** | Slide switch in the battery line, recessed in the pinky-end short edge. Shou Han MSK12C02: 150 +-100 gf (about 1.5 +-1.0 N), 1.6 mm travel, 10,000 operations. The battery does not charge while it is off. | Recess: script parameter |
+| **Power switch** | Slide switch in the battery line, recessed in the pinky-end short edge. C&K PCM12SMTR (LCSC C221841): 0.3 A at 6 V DC, 10,000 cycles. Its operating force and travel are not in our sources (**UNVERIFIED**). The battery does not charge while it is off. | Recess: script parameter |
 | **Reset button** | Behind a pinhole; Omron B3U-1000P at 1.5 +-0.49 N, deliberately stiff. Double tap starts the bootloader. | Fixed |
 
 The ergonomics research also suggests a capacitive "hand present" sensor on the palm edge as an automatic lock. It is not in v1; see Open questions.
@@ -113,15 +117,15 @@ The ergonomics research also suggests a capacitive "hand present" sensor on the 
 
 The board is laid out for the right hand. Seen from the thumb face with the finger edge up, the index is at the left, the pinky at the right, and the thumb enters from the bottom left.
 
-For the left hand, use the **same board**, flipped about its short axis. Fit the three thumb switches on the other face: their footprints are duplicated there at the same x/y, marked DNP (*do not populate* by default). The sizing script mirrors the case.
+For the left hand, use the **same board**, flipped about its short axis. The controller stays on the board's front (F, top copper) face, as in the right-hand build. Only the three thumb switches move, to the back (B) face: their footprints are duplicated there at the same x/y, marked DNP (*do not populate* by default). The sizing script mirrors the case.
 
-One consequence is worked out here but not yet checked in a model. The 3.1 mm thumb switches now sit on the face where only 1.3 mm of finger-switch body stuck out. The low-mount stack therefore grows by about 1.8 mm, to about 9.9 mm.
+The 3.1 mm thumb switches then sit on the face where only 1.3 mm of finger-switch body stuck out. So the low-mount stack grows by about 3.1 - 1.3 = 1.8 mm, from 8.1 to about 9.9 mm. This figure is **derived** by arithmetic and has not been checked in a case model.
 
 ### 2.8 Thickness stack
 
 The finger switch (D2FC-F-7N) is 5.8 mm thick. It is *lap-mounted*: its pins lie flat on large pads on the board's top face, and its body hangs past the finger edge, straddling the board (1.3 mm below, 1.6 mm board, 2.9 mm above). The squeeze pushes the body against the board edge, so the solder joints carry almost no load. Locating holes in the body take pins from the case.
 
-The nice!nano v2 module is about 3.2 mm thick with a 1.6 mm board. Its USB-C socket is mid-mounted, so the shell sticks out about 0.8 mm below the module board as well as above. That split is inferred, not measured (**UNVERIFIED**). The module cannot lie flat, so there are three mounts.
+The nice!nano v2 module is about 33.0 x 17.8 mm, measured from the vendor pinout image (+-0.2 mm, not a vendor drawing); 34.1 x 18.3 mm is a reseller's overall figure. Its overhang is in 2.4. The module is about 3.2 mm thick with a 1.6 mm board. Its USB-C socket is mid-mounted, so the shell sticks out about 0.8 mm below the module board as well as above. That split is inferred, not measured (**UNVERIFIED**). The module cannot lie flat, so there are three mounts.
 
 | Layer, back to front (right hand) | (a) Low mount | (b) Pin headers | (c) EZ-Solder sockets |
 |---|---|---|---|
@@ -132,9 +136,9 @@ The nice!nano v2 module is about 3.2 mm thick with a 1.6 mm board. Its USB-C soc
 | Front wall | 1.0 | 1.0 | 1.0 |
 | **Total** | **about 8** | **about 9.8** | **about 11 (UNVERIFIED)** |
 
-- **(a) Low mount**: bare pins, module resting on its USB shell with about 0.8 mm gap. Needs a 0.8 mm shim at the far end while soldering, and insulating tape under the module, whose back has bare pads. For the slim build.
-- **(b) Pin headers** with the usual 2.5 mm plastic spacer.
-- **(c) EZ-Solder machine-pin sockets**: the controller stays removable, and the battery can go under it. **Recommended for the first prototype.**
+- **(a) Low mount**: bare pins, module resting on its USB shell with about 0.8 mm gap; top of module 3.2 mm above the carrier. Needs a 0.8 mm shim at the far end while soldering, and insulating tape under the module, whose back has bare pads. **For the slim build.**
+- **(b) Pin headers** with the usual 2.5 mm plastic spacer: top of module about 4.9 mm above the carrier.
+- **(c) EZ-Solder machine-pin sockets**: the controller stays removable, and the battery can go under it. The 6.1 mm is derived from the 11 mm stack figure, which is not measured. **Recommended for the first prototype.**
 
 The battery bay is sized for a 30 x 12 mm cell about 3 mm thick (check against the real cell: **UNVERIFIED**). In the low mount, the thumb switch top (3.1 mm) is level with the module top (3.2 mm), so the thumb paddles must fit inside the front wall or the wall must grow. Untested.
 
@@ -157,7 +161,7 @@ Forces are operating forces at the switch. "No dB" means no measured sound level
 | **Silent mouse switch**: Kailh CMI627301D07 | 70 +-15 gf | 0.25 +-0.1 | Sold as silent; no dB | 7.3 free position: the 6 x 6 square form, **not D2F** | 3 million | Not a drop-in | One retailer, out of stock ([listing](https://us.maxgaming.com/us/other-accessories/silent-switch-for-mice-4-pack)) |
 | Silent D2F-form (Kailh, Huano, TTC) | UNVERIFIED | UNVERIFIED | Sold as quieter; no dB | UNVERIFIED | UNVERIFIED | 3-pin 5.08 mm drop-in UNVERIFIED | **Hoped-for finger switch; not verified purchasable** |
 | **Top-actuated SMD tactile**: Omron B3FS-1000P, LCSC C271750 | 0.98 +-0.29 N | 0.25 +0.2/-0.1 | Tactile click; no dB | 3.1 | 1 million | SMD, fab-assembled | **Thumb choice** |
-| Light-touch SMD tactile: Panasonic EVQ-Q2B02W, LCSC C5638644 | 0.5 N | 0.20 | No dB | 2.5 | 2 million | SMD, other footprint | Lighter thumb option; v2 finger fallback |
+| Light-touch SMD tactile: Panasonic EVQ-Q2B02W, LCSC C5638644 | 0.5 N | 0.20 | No dB | 2.5 | 2 million | SMD, other footprint: not drop-in | Lighter thumb option; v2 finger fallback |
 | Small SMD tactile: Alps SKRPACE010, LCSC C139797 | 2.6 N | n/a | n/a | 2.5 | 50,000 | SMD | **Rejected**: too stiff, short life |
 | Low-profile keyboard switch (Choc; "Ambients" silent) | UNVERIFIED | about 1.2-3 UNVERIFIED | Forum report: Ambients "extremely" quiet ([thread](https://www.reddit.com/r/ErgoMechKeyboards/comments/1cmssyb/thoughts_on_the_ambients_silent_choc_switches/)) | too tall | UNVERIFIED | through-hole | **Rejected**: too tall, too much travel |
 | Hall-effect + magnet: TI DRV5032, 80 Hz | set by a printed flexure | set by flexure | No mechanical click | 1.4 x 1.1 package | no contacts | SMD | **v2 research path**: 5.2 uA, up to 12.5 ms delay ([TI](https://www.ti.com/product/DRV5032)) |
@@ -176,15 +180,15 @@ Why mouse switches: they are built for this job (a resting finger, a flexion cli
 
 ### 3.3 Thumb keys: recommendation
 
-**Omron B3FS-1000P**, fab-assembled (0.98 N, 1 million operations, 3.1 mm tall, LCSC C271750, large stock). The thumb is strong and rests on its paddle, so about 100 gf is fine, and a printed paddle softens the click. The **Panasonic EVQ-Q2B02W** (0.5 N, 2 million operations) is lighter but has a different footprint.
+**Omron B3FS-1000P**, fab-assembled (0.98 N, 1 million operations, 3.1 mm tall, LCSC C271750, large stock). The thumb is strong and rests on its paddle, so about 100 gf is fine, and a printed paddle softens the click. The **Panasonic EVQ-Q2B02W** (LCSC C5638644) is lighter but has a different footprint, so it is not drop-in.
 
 ### 3.4 The noise problem and the three-step plan
 
-**Plainly: the verified finger switch clicks.** No silent D2F-form switch has been verified as purchasable. The one silent Kailh mouse switch with a datasheet is the square 6 x 6 x 7.3 mm form, not D2F, and was out of stock. No report has a measured sound level for any candidate.
+**Plainly: the verified finger switch clicks**, and no silent D2F-form switch has been verified as purchasable (3.1).
 
 1. **Try D2F-form silent mouse switches**, if a 3-pin 5.08 mm one can be bought (UNVERIFIED that one exists). The board takes them unchanged.
 2. **Damp the mechanism**: a printed paddle on a damped, preloaded lever, inside a closed case (section 2.5). How much this helps is unknown.
-3. **v2 fallback**: an SMD light-touch tactile under each paddle, such as the Panasonic EVQ-Q2B02W (0.5 N, 0.2 mm, 2 million operations, LCSC C5638644). Needs a board revision.
+3. **v2 fallback**: an SMD light-touch tactile under each paddle, such as the Panasonic EVQ-Q2B02W (3.1). Needs a board revision.
 
 Beyond that, the Hall-effect path removes the click altogether.
 
@@ -201,7 +205,7 @@ This section specifies the script; it is not the code.
 The script turns a file of hand measurements into a printable case, paddles and thumb caps that fit one hand and the one board.
 
 - **Language**: Python with CadQuery, a Python library for solid CAD models.
-- **Proposed location**: `hardware/case/`.
+- **Proposed location**: `hardware/case/` (proposed; the script is not written).
 - **One source of board truth**: import the placement constants (`W`, `H`, `FINGER_X`, `PLUNGER_OFFSET_X`, `THUMB`, `NANO`, `SLIDE`, `RESET`, `HOLES`, `BATTERY_BAY`) from `hardware/pcb/gen_pcb.py`; never copy them. The generator imports KiCad's `pcbnew` only inside its board function, so plain Python can read them.
 - **Modules**:
   1. `schema`: loads and checks the YAML input, fills defaults, rejects unknown keys.
@@ -284,7 +288,7 @@ build:
 
 - **STL**, one per part: `case_back`, `case_front`, `paddle_I` to `paddle_P`, `thumb_caps`, `stop_test_strip`, `grip_test`.
 - **3MF**: one plate with a full set, for the slicer.
-- **STEP**: the case assembly with board outline and key positions, to check against the board's STEP model from the PCB build.
+- **STEP**: the case assembly with board outline and key positions, to check against the board's STEP model, [`hardware/pcb/fab/palmchord.step`](../hardware/pcb/fab/palmchord.step).
 - **`fit_report.txt`**: spans, lever ratios, offsets, total thickness and all warnings.
 
 ### 4.6 The grip-test dummy
@@ -303,10 +307,10 @@ The first thing to print, before buying anything: a solid copy of the case with 
 
 1. **Silent finger switch.** Can a 3-pin, 5.08 mm, D2F-form silent mouse switch be bought? If not, v2 needs light-touch SMD switches under the paddles.
 2. **How loud is it?** No measured data exists. What level counts as stealthy at 1 m?
-3. **Small hands.** Board plus finger switch sets a minimum span of roughly 50 mm (estimate). For a 165 mm hand, 0.28 x hand length is about 46 mm. Is a wider card acceptable, or is a narrower board needed? The grip test decides.
+3. **Small hands.** Hands that need a span under about 50 mm need the v2 narrower board (2.2). How narrow must it be? The grip-test dummy shows it.
 4. **Thumb paddle room** in the 8 mm stack over a 3.1 mm switch.
 5. **Stop tolerance.** Can a printed stop land reliably inside a 0.2 mm over-travel window, or is an adjustable stop needed?
 6. **Hand-present sensor** as an automatic lock in v2?
-7. **Haptic motor**: quiet enough in a pocket?
+7. **Haptics after v1**: a coin-motor buzz is audible, so haptics are not a v1 feature (2.5). Is any quieter method worth a later board?
 8. **Scan import**: accept a Cosmos `hands.json` (bone lengths, joint data) as optional input?
 9. **Left-hand stack**: confirm the derived 9.9 mm in the case model.
