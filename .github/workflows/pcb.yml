@@ -25,10 +25,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container:
-      image: kicad/kicad:10.0
+      # kicad/kicad:10.0, pinned by digest so a retagged image cannot change the
+      # fabrication files. This is the digest that built hardware/pcb/fab/.
+      image: kicad/kicad@sha256:3f4a01786dfbe803a65f345c3342b765db9add913f5e9448f8356793714ddc34
       options: --user root
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Generate, check and export
         run: |
@@ -38,7 +42,7 @@ jobs:
 
       - name: Upload fabrication package
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: palmchord-pcb
           path: hardware/pcb/build/

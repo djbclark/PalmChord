@@ -138,7 +138,7 @@ The nice!nano v2 module is about 33.0 x 17.8 mm, measured from the vendor pinout
 
 - **(a) Low mount**: bare pins, module resting on its USB shell with about 0.8 mm gap; top of module 3.2 mm above the carrier. Needs a 0.8 mm shim at the far end while soldering, and insulating tape under the module, whose back has bare pads. **For the slim build.**
 - **(b) Pin headers** with the usual 2.5 mm plastic spacer: top of module about 4.9 mm above the carrier.
-- **(c) EZ-Solder machine-pin sockets**: the controller stays removable, and the battery can go under it. The 6.1 mm is derived from the 11 mm stack figure, which is not measured. **Recommended for the first prototype.**
+- **(c) EZ-Solder machine-pin sockets**: the controller stays removable, and the battery can go under it if it is protected from the module's bare back pads and pin tails (document 02, section 1.2). The 6.1 mm is derived from the 11 mm stack figure, which is not measured. **Recommended for the first prototype.**
 
 The battery bay is sized for a 30 x 12 mm cell about 3 mm thick (check against the real cell: **UNVERIFIED**). In the low mount, the thumb switch top (3.1 mm) is level with the module top (3.2 mm), so the thumb paddles must fit inside the front wall or the wall must grow. Untested.
 

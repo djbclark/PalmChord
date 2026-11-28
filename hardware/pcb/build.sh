@@ -4,6 +4,7 @@
 # the kicad/kicad:10.0 container; locally:
 #   docker run --rm -v "$PWD":/w -w /w kicad/kicad:10.0 sh ./build.sh
 set -eu
+cd "$(dirname "$0")"
 OUT=build
 B="$OUT/palmchord.kicad_pcb"
 rm -rf "$OUT"

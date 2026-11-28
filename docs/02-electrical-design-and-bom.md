@@ -64,7 +64,7 @@ Z-height effect: see 1.4.
 Reasons:
 
 - It is already owned: 3.0 x 12 x 30 mm (size code 301230), 3.7 V nominal.
-- It fits the battery bay beside the controller (x 43 to 73 mm, y 6 to 19 mm); with sockets it can go under the controller.
+- It fits the battery bay beside the controller (x 43 to 73 mm, y 6 to 19 mm); with sockets it can go under the controller, but only with protection: the module's back has bare pads and the socket pins have tails, and pressure in a pocket could puncture a pouch cell. Trim the pin tails and put Kapton tape plus a stiff insulating sheet between the cell and the module, or keep the cell in the bay.
 - Its white JST-PH plug mates with the jack the fab fits (J_BAT). The loose jack that came with it is not needed.
 - Typeractive's docs recommend a 100 mAh (301230) cell and discourage smaller ones; 110 mAh is just above that line.
 
@@ -83,7 +83,7 @@ Concerns:
 3. Touch the red probe to that contact and the black probe to the other. Touch the metal contacts from the wire side or the front opening. Never let the probes, or any metal, bridge both contacts: a lithium cell can deliver a large short-circuit current.
 4. Read the display:
    - About +3.7 to +4.2 V: polarity matches the board. You may plug it in.
-   - A negative reading (for example -3.8 V): polarity is reversed. **Do not plug it in.** Swap the two crimped contacts in the plug housing, or use a cell with the matching polarity.
+   - A negative reading (for example -3.8 V): polarity is reversed. **Do not plug it in.** The safer fix is a cell or lead with the matching polarity. If you swap the two crimped contacts in the plug housing instead, the cell is live while you do it: move one contact at a time, use insulated tools, and tape each loose contact until it is back in the housing, so the two can never touch.
    - Near 0 V: the cell is flat or damaged. Do not use it until you know why.
 
 **Board-side check (no battery connected), continuity mode:**
@@ -97,7 +97,7 @@ Concerns:
 Reasons:
 
 - With sockets the controller can be pulled out and reused, for example in a second board or after a mistake. Desoldering a 24-pin module is hard for a beginner.
-- Typeractive says they are "a hair taller than stacked Mill-Max", tall enough for a 301230 cell underneath the controller.
+- Typeractive says they are "a hair taller than stacked Mill-Max", tall enough for a 301230 cell underneath the controller (see the protection note in 1.2 before putting a cell there).
 - The cost is about 3 mm of extra thickness (section 1.4). For the slim build, solder the controller directly.
 
 ### 1.4 Z-height: three ways to mount the controller
@@ -319,7 +319,7 @@ Per board unless noted. "Owned?" refers to parts the owner already has. Unit cos
 
 Stock snapshots (late November 2026, will drift): B3FS-1000P about 67,000; B3U-1000P about 40,000; PCM12SMTR 1,811 on LCSC on 2026-11-28 ([C221841](https://www.lcsc.com/product-detail/C221841.html); low, so check it when you order); JST C295747 about 48,000-96,000; D2FC-F-7N(20M) about 5,200-5,400.
 
-Alternatives, not on this BOM: a D2F-form silent mouse switch, if a 3-pin 5.08 mm one can be bought (**UNVERIFIED**; none found); the 60M-cycle D2FC-F-7N (C19843888, $1.8963 at qty 10, low stock); Panasonic EVQ-Q2B02W (0.5 N, 2M operations, C5638644) as a lighter thumb switch (a different footprint, so not drop-in), and the v2 fallback for the finger keys. Power switch fallback, only if the PCM12SMTR is out of stock: Shou Han MSK12C02 (C431540). It is rated only 12 V DC 50 mA, below the about 100 mA charge current that passes through the switch. It matches the `SW_SPDT_PCM12` pads to within 0.1-0.15 mm only when turned 180 degrees, and its pattern orientation is **UNVERIFIED**, so check the placement preview. The five boards of a minimum order let you try several finger switches.
+Alternatives, not on this BOM: a D2F-form silent mouse switch, if a 3-pin 5.08 mm one can be bought (**UNVERIFIED**; none found); the 60M-cycle D2FC-F-7N (C19843888, $1.8963 at qty 10, low stock); Panasonic EVQ-Q2B02W (0.5 N, 2M operations, C5638644) as a lighter thumb switch (a different footprint, so not drop-in), and the v2 fallback for the finger keys. There is no approved substitute for the power switch. If the PCM12SMTR is out of stock, wait for stock, or leave it off the assembly order and hand-fit a slide switch rated 0.3 A or more whose datasheet matches the `SW_SPDT_PCM12` pads. Do not use a 50 mA look-alike such as the Shou Han MSK12C02 (C431540, 12 V DC 50 mA): the about 100 mA charge current passes through this switch. The five boards of a minimum order let you try several finger switches.
 
 ## 7. Sourcing strategy
 
@@ -371,7 +371,7 @@ If the quote with shipping goes above about $120, the fallback is bare boards wi
 ### 7.3 Confirm with the fab before paying
 
 1. **Edge-mounted parts.** Neither fab documents parts that hang past the board edge (**UNVERIFIED**). On this board the fab-assembled power switch SW_PWR has its lever over the right edge. The finger-switch pads run to within 0.5 mm of the top edge but carry no fab-placed part. The controller (not fab-placed) overhangs the right edge by about 1.2 mm. Ask by chat: "SW_PWR's lever overhangs the right board edge; is that acceptable, and will any panel rail or break-away tab be added along that edge?"
-2. **Part stock.** Check that the quote shows all four parts in stock in the quantities needed (15 B3FS-1000P, 5 B3U-1000P, 5 PCM12SMTR, 5 JST) at order time. The PCM12SMTR stock is low (1,811 on 2026-11-28), so check it first. If it has run out, the fallback is the MSK12C02 (C431540) with the rating caveat in section 6.
+2. **Part stock.** Check that the quote shows all four parts in stock in the quantities needed (15 B3FS-1000P, 5 B3U-1000P, 5 PCM12SMTR, 5 JST) at order time. The PCM12SMTR stock is low (1,811 on 2026-11-28), so check it first. If it has run out, wait for stock or hand-fit a switch rated 0.3 A or more (section 6). Do not accept a 50 mA substitute.
 3. **Placement and rotation.** JLCPCB's rotation convention differs from KiCad's for some packages. Check the placement preview; fix any wrong rotation in the CPL and upload it again. The $0.45 "confirm parts placement" option has an engineer check it as well.
 4. **Panel and rails.** Ask whether the 80 x 40 mm board needs a panel or rails for assembly, and what that adds.
 5. **Board options.** Economic PCBA limits on thickness, colour and sides were not found (**UNVERIFIED**). This board needs 1.6 mm, 2 layers, assembly on the top side only.
@@ -398,7 +398,7 @@ The fab package is in [`hardware/pcb/fab/`](../hardware/pcb/fab/): `palmchord-ge
 1. Inspect each board, then do the continuity checks in 1.2 and mark the power switch's ON position.
 2. Solder the four finger switches: COM end at the "C" pad, body butted against the edge, pins flat on the pads. Iron at 270-300 C (Typeractive's guidance).
 3. Fit the controller component side up, mount (a), (b) or (c) from 1.4.
-4. Check battery polarity (1.2), plug in, switch on, and flash the firmware over USB ([03-firmware-architecture-adr.md](03-firmware-architecture-adr.md)).
+4. Check battery polarity (1.2). Before the first charge, confirm that the cell is rated for 1C charging (1.2, "Charge rate"); if you cannot confirm it, do not charge this cell from the board. Then plug in, switch on, and flash the firmware over USB ([03-firmware-architecture-adr.md](03-firmware-architecture-adr.md)).
 
 ## 8. Open questions
 
@@ -416,7 +416,7 @@ The fab package is in [`hardware/pcb/fab/`](../hardware/pcb/fab/): `palmchord-ge
 - ZMK: [direct-GPIO scanner](https://zmk.dev/docs/config/kscan), [power profiler data](https://raw.githubusercontent.com/zmkfirmware/zmk/main/docs/src/data/power.js), [issue 2990 (power measurements)](https://github.com/zmkfirmware/zmk/issues/2990)
 - Datasheets: [Omron D2F](https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf), [Omron D2FC (copy)](https://static.chipdip.ru/lib/152/DOC042152517.pdf), [Omron B3FS](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3fs.pdf), [Omron B3U](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf), [Panasonic light-touch switches](https://www.mouser.com/datasheet/2/315/sw_lt_eng_6s_th-1289042.pdf)
 - C&K: [PCM12 series datasheet](https://www.ckswitches.com/media/1424/pcm.pdf)
-- LCSC: [D2FC-F-7N search](https://www.lcsc.com/search?q=D2FC-F-7N), [PCM12SMTR C221841](https://www.lcsc.com/product-detail/C221841.html), [MSK12C02 C431540 (fallback only)](https://www.lcsc.com/product-detail/C431540.html), [JST C295747](https://www.lcsc.com/product-detail/Wire-To-Board-Wire-To-Wire-Connector_JST-S2B-PH-SM4-TB-LF-SN_C295747.html)
+- LCSC: [D2FC-F-7N search](https://www.lcsc.com/search?q=D2FC-F-7N), [PCM12SMTR C221841](https://www.lcsc.com/product-detail/C221841.html), [JST C295747](https://www.lcsc.com/product-detail/Wire-To-Board-Wire-To-Wire-Connector_JST-S2B-PH-SM4-TB-LF-SN_C295747.html)
 - JLCPCB: [assembly price](https://jlcpcb.com/help/article/pcb-assembly-price), [US tariff FAQ](https://jlcpcb.com/help/article/us-tariff-policy-faq), [assembly FAQ](https://jlcpcb.com/help/article/98-PCB-Assembly-FAQs), [BOM and CPL advice](https://jlcpcb.com/help/article/advice-for-bom-and-cpl-files-preparation), [shipping cost](https://jlcpcb.com/help/article/how-much-does-shipping-cost), [SMT capabilities](https://jlcpcb.com/capabilities/smt-assembly)
 - PCBWay: [assembly FAQ](https://www.pcbway.com/assembly-faq.html); third-party estimate: [pamfinds guide](https://pamfinds.pages.dev/guides/best-pcb-assembly-services/)
 - Real order data: [EEVblog thread on JLCPCB tariffs](https://www.eevblog.com/forum/manufacture/jlc-tarriffs-etc-to-us/)
